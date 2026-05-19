@@ -1,11 +1,40 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Barlow+Condensed:wght@400;600;700&display=swap');
 @import 'tailwindcss';
 
 @theme {
-  --color-accent: #2563eb;
-  --color-accent-light: #3b82f6;
-  --color-marked: #dcfce7;
-  --color-marked-border: #22c55e;
-  --color-bingo: #fbbf24;
+  /* Chrome palette */
+  --color-chrome-bg: #0b0d11;
+  --color-chrome-surface: #16191f;
+  --color-chrome-deep: #0f1218;
+  --color-chrome-edge: #2a2f3d;
+  --color-chrome-shine: #8899bb;
+  --color-chrome-bright: #dde8f8;
+  --color-chrome-muted: #5a6a85;
+
+  /* Accent */
+  --color-cyan: #00d4ff;
+  --color-cyan-dim: #007fa0;
+  --color-cyan-glow: oklch(0.75 0.15 200);
+
+  /* States */
+  --color-win-gold: #f5c518;
+  --color-win-gold-dim: #8c6f0a;
+  --color-marked-surface: #0d2035;
+  --color-marked-border: #00a0c0;
+
+  /* Typography */
+  --font-display: "Orbitron", sans-serif;
+  --font-body: "Barlow Condensed", sans-serif;
+}
+
+:root {
+  --chrome-gradient: linear-gradient(160deg, #1c2133 0%, #20263a 50%, #181d2a 100%);
+  --chrome-shine-line: linear-gradient(180deg, rgba(200,220,255,0.08) 0%, transparent 40%);
+  --chrome-border: 1px solid #2a2f3d;
+  --chrome-border-top: 1px solid rgba(200,220,255,0.15);
+  --cyan-glow: 0 0 10px rgba(0,212,255,0.45), 0 0 24px rgba(0,212,255,0.18);
+  --gold-glow: 0 0 12px rgba(245,197,24,0.6), 0 0 28px rgba(245,197,24,0.25);
+  --chrome-inset: inset 0 1px 0 rgba(200,220,255,0.1), inset 0 -1px 0 rgba(0,0,0,0.4);
 }
 
 html,
@@ -16,6 +45,30 @@ body,
 
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, sans-serif;
+  font-family: var(--font-body), sans-serif;
+  background-color: var(--color-chrome-bg);
+  color: var(--color-chrome-bright);
   -webkit-tap-highlight-color: transparent;
+}
+
+@keyframes chrome-pulse {
+  0%, 100% { box-shadow: var(--gold-glow); transform: scale(1); }
+  50% { box-shadow: 0 0 20px rgba(245,197,24,0.9), 0 0 40px rgba(245,197,24,0.4); transform: scale(1.02); }
+}
+
+@keyframes chrome-appear {
+  from { opacity: 0; transform: translateY(-16px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes shine-sweep {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes cyan-flicker {
+  0%, 100% { opacity: 1; }
+  92% { opacity: 1; }
+  93% { opacity: 0.7; }
+  94% { opacity: 1; }
 }
